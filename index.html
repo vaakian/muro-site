@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muro, a living wall for your photos and videos</title>
+<meta name="description" content="Put photos and videos on one endless canvas on your Mac. Every clip plays, and one click puts them all in order.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muro, a living wall for your photos and videos">
+<meta property="og:description" content="Every clip plays, and one click puts them all in order. For the Mac.">
+<meta property="og:image" content="https://vaakian.github.io/muro-site/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  // The language: the one chosen before, one asked for in the address, or the browser's.
+  (() => {
+    let l = new URLSearchParams(location.search).get("lang");
+    try { l ||= localStorage.getItem("lang"); } catch {}
+    l ||= navigator.language;
+    document.documentElement.lang = /^zh/i.test(l) ? "zh-Hans" : "en";
+    document.documentElement.classList.add("js");
+  })();
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <a class="brand" href="#top"><img src="media/icon.png" width="28" height="28" alt="">Muro</a>
+  <button class="language" type="button"><span class="en" lang="zh-Hans">中文</span><span class="zh" lang="en">English</span></button>
+</header>
+
+<main id="top">
+  <section class="stage" aria-label="Muro">
+    <div class="room">
+      <div class="wall" aria-hidden="true"></div>
+
+      <div class="hello">
+        <h1><span class="en">A living wall.</span><span class="zh">一面会动的墙</span></h1>
+        <p>
+          <span class="en">Put your photos and videos on one endless canvas. Every clip plays, and one click puts them all in order.</span>
+          <span class="zh">把照片和视频放上同一张无边的画布。<br>每段视频都在播，一键就能排好。</span>
+        </p>
+        <div class="actions">
+          <a class="button download" hidden><span class="en">Download for macOS</span><span class="zh">下载 macOS 版</span></a>
+          <a class="button watch" href="#film"><span class="en">Watch the film</span><span class="zh">观看影片</span></a>
+        </div>
+      </div>
+
+      <div class="arrange">
+        <h2><span class="en">In order, in one click.</span><span class="zh">一键排好</span></h2>
+        <div class="layouts" role="group">
+          <button type="button" data-layout="masonry" aria-pressed="true"><span class="en">Masonry</span><span class="zh">瀑布流</span></button>
+          <button type="button" data-layout="color" aria-pressed="false"><span class="en">Color</span><span class="zh">颜色</span></button>
+          <button type="button" data-layout="grid" aria-pressed="false"><span class="en">Grid</span><span class="zh">网格</span></button>
+          <button type="button" data-layout="circle" aria-pressed="false"><span class="en">Circle</span><span class="zh">圆形</span></button>
+          <button type="button" data-layout="fan" aria-pressed="false"><span class="en">Fan</span><span class="zh">扇形</span></button>
+          <button type="button" data-layout="pile" aria-pressed="false"><span class="en">Pile</span><span class="zh">堆叠</span></button>
+          <button type="button" data-layout="scatter" aria-pressed="false"><span class="en">Scatter</span><span class="zh">散落</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="film" id="film">
+    <video muted loop playsinline preload="none" width="1920" height="1080"></video>
+    <div class="controls">
+      <button type="button" class="play"></button>
+      <button type="button" class="sound"></button>
+    </div>
+  </section>
+
+  <section class="app">
+    <h2><span class="en">A Mac app, all the way down.</span><span class="zh">地地道道的 Mac 应用</span></h2>
+    <div class="window">
+      <img src="media/app.webp" width="2000" height="1281" loading="lazy" alt="Muro's window: a wall of 24 photos and videos in rows, one of them selected.">
+    </div>
+    <dl>
+      <div>
+        <dt><span class="en">Files stay where they are</span><span class="zh">文件原地不动</span></dt>
+        <dd><span class="en">Point Muro at a folder. New pictures saved there can come onto the wall by themselves.</span><span class="zh">选一个文件夹就好。之后存进去的新照片，也能自己上墙。</span></dd>
+      </div>
+      <div>
+        <dt><span class="en">HDR, as bright as it was shot</span><span class="zh">HDR 真的亮</span></dt>
+        <dd><span class="en">HDR videos play in high dynamic range, right on the wall, on screens that can show it.</span><span class="zh">只要屏幕支持，HDR 视频在墙上就以高动态范围播放。</span></dd>
+      </div>
+      <div>
+        <dt><span class="en">Search what you see</span><span class="zh">搜得到画面里的东西</span></dt>
+        <dd><span class="en">Look for “beach”, or a word on a screenshot. Your Mac works it out, and nothing leaves it.</span><span class="zh">搜「海边」，或截图里的一个词。识别全在你的 Mac 上完成。</span></dd>
+      </div>
+      <div>
+        <dt><span class="en">A desktop that moves</span><span class="zh">桌面也会动</span></dt>
+        <dd><span class="en">Make any wall your desktop. Its videos play on while the view drifts slowly across.</span><span class="zh">把任意一面墙设成桌面，视频照常播放，镜头缓缓漂移。</span></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="end">
+    <img src="media/icon.png" width="104" height="104" alt="">
+    <h2><span class="en">Put it on the wall.</span><span class="zh">挂上墙吧</span></h2>
+    <div class="actions">
+      <a class="button download" hidden><span class="en">Download for macOS</span><span class="zh">下载 macOS 版</span></a>
+    </div>
+    <p class="soon"><span class="en">The download opens soon. For macOS 26.</span><span class="zh">即将开放下载，需要 macOS 26。</span></p>
+    <p class="needs" hidden><span class="en">For macOS 26, on Apple silicon and Intel.</span><span class="zh">需要 macOS 26，支持 Apple 芯片与 Intel。</span></p>
+  </section>
+</main>
+
+<footer>
+  <details>
+    <summary><span class="en">Photo and video credits</span><span class="zh">图片与视频来源</span></summary>
+    <p>
+      <span class="en">Photos from Unsplash by</span><span class="zh">照片来自 Unsplash，作者：</span>
+      <a href="https://unsplash.com/photos/bClr95glx6k">Vashishtha Jogi</a>, <a href="https://unsplash.com/photos/wpTWYBll4_w">Marat Gilyadzinov</a>, <a href="https://unsplash.com/photos/OJJIaFZOeX4">veeterzy</a>, <a href="https://unsplash.com/photos/688Fna1pwOQ">Julien Moreau</a>, <a href="https://unsplash.com/photos/C_-DQF-x-N0">贝莉儿 NG</a>, <a href="https://unsplash.com/photos/tRQfEwP5P_0">Kyle Szegedi</a>, <a href="https://unsplash.com/photos/ScEKf8u7y-c">Len dela Cruz</a>, <a href="https://unsplash.com/photos/yqmlajPxR3Y">Marta Pawlik</a>, <a href="https://unsplash.com/photos/X0OoHrPvgXE">Luca Zanon</a>, <a href="https://unsplash.com/photos/IJ25m7fXqtk">Rodion Kutsaev</a>, <a href="https://unsplash.com/photos/HALe2SmkWAI">Brennan Ehrhardt</a>, <a href="https://unsplash.com/photos/GKR1tBkmW3M">Stefanus Martanto Setyo Husodo</a>, <a href="https://unsplash.com/photos/dPFaq7RVzbQ">Cristian Baron</a>, <a href="https://unsplash.com/photos/l98YXp1X8dA">Paul Earle</a>, <a href="https://unsplash.com/photos/VjmlDjePHjE">Mihail Ribkin</a>, <a href="https://unsplash.com/photos/VLT62-JzddA">Drew Patrick Miller</a>.
+      <span class="en">Videos from</span><span class="zh">视频来自</span> <a href="https://mixkit.co/license/">Mixkit</a>.
+    </p>
+  </details>
+</footer>
+
+<script src="wall.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
