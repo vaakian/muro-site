@@ -30,28 +30,37 @@
 
 <header class="bar">
   <a class="brand" href="#top"><img src="media/icon.png" width="28" height="28" alt="">Muro</a>
-  <button class="language" type="button"><span class="en" lang="zh-Hans">中文</span><span class="zh" lang="en">English</span></button>
+  <nav>
+    <a href="#layouts"><span class="en">Layouts</span><span class="zh">排版</span></a>
+    <a href="#film"><span class="en">Film</span><span class="zh">影片</span></a>
+    <a href="#features"><span class="en">Features</span><span class="zh">功能</span></a>
+  </nav>
+  <button class="language" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-6 5-6 15 0 20 6-5 6-15 0-20Z"/></svg><span class="en" lang="zh-Hans">中文</span><span class="zh" lang="en">English</span></button>
 </header>
 
 <main id="top">
   <section class="stage" aria-label="Muro">
+    <div id="layouts"></div>
     <div class="room">
       <div class="wall" aria-hidden="true"></div>
 
       <div class="hello">
-        <h1><span class="en">A living wall.</span><span class="zh">一面会动的墙</span></h1>
+        <div class="platform"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14v12H5zM2 19h20"/></svg><span class="en">Made for macOS</span><span class="zh">为 macOS 打造</span></div>
+        <h1><span class="en">A <em>living</em> wall.</span><span class="zh">一面<em>会动</em>的墙</span></h1>
         <p>
-          <span class="en">Put your photos and videos on one endless canvas. Every clip plays, and one click puts them all in order.</span>
-          <span class="zh">把照片和视频放上同一张无边的画布。<br>每段视频都在播，一键就能排好。</span>
+          <span class="en">Your photos and videos, together on an infinite canvas. <br>Play every clip at once. Arrange it all in a click.</span>
+          <span class="zh">照片和视频，共享一张无限画布。<br>所有视频同时播放，七种排版，一键切换整面墙。</span>
         </p>
         <div class="actions">
           <a class="button download" hidden><span class="en">Download for macOS</span><span class="zh">下载 macOS 版</span></a>
-          <a class="button watch" href="#film"><span class="en">Watch the film</span><span class="zh">观看影片</span></a>
+          <a class="button try" href="#layouts"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v10H3zM14 3h7v6h-7zM3 17h7v4H3zM14 13h7v8h-7z"/></svg><span class="en">Try layouts</span><span class="zh">体验排版</span></a>
+          <a class="button watch" href="#film"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></svg><span class="en">Watch the film</span><span class="zh">观看影片</span></a>
         </div>
       </div>
 
-      <div class="arrange">
-        <h2><span class="en">In order, in one click.</span><span class="zh">一键排好</span></h2>
+      <a href="#layouts" class="scroll"><span class="en">Scroll to arrange</span><span class="zh">向下滚动，自动排版</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      <div class="arrange" inert>
+        <h2><span class="en">One wall, seven layouts.</span><span class="zh">七种排版，一键切换</span></h2>
         <div class="layouts" role="group">
           <button type="button" data-layout="masonry" aria-pressed="true"><span class="en">Masonry</span><span class="zh">瀑布流</span></button>
           <button type="button" data-layout="color" aria-pressed="false"><span class="en">Color</span><span class="zh">颜色</span></button>
@@ -73,26 +82,26 @@
     </div>
   </section>
 
-  <section class="app">
-    <h2><span class="en">A Mac app, all the way down.</span><span class="zh">地地道道的 Mac 应用</span></h2>
+  <section class="app" id="features">
+    <h2><span class="en">Right at home on your Mac.</span><span class="zh">为你的 Mac 量身打造</span></h2>
     <div class="window">
       <img src="media/app.webp" width="2000" height="1281" loading="lazy" alt="Muro's window: a wall of 24 photos and videos in rows, one of them selected.">
     </div>
     <dl>
       <div>
-        <dt><span class="en">Files stay where they are</span><span class="zh">文件原地不动</span></dt>
+        <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7V5q0-2 2-2h5l3 3h8q2 0 2 2v11q0 2-2 2H4q-2 0-2-2V7h8"/></svg><span class="en">Files stay where they are</span><span class="zh">文件原地不动</span></dt>
         <dd><span class="en">Point Muro at a folder. New pictures saved there can come onto the wall by themselves.</span><span class="zh">选一个文件夹就好。之后存进去的新照片，也能自己上墙。</span></dd>
       </div>
       <div>
-        <dt><span class="en">HDR, as bright as it was shot</span><span class="zh">HDR 真的亮</span></dt>
+        <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6a6 6 0 1 1 0 12 6 6 0 1 1 0-12ZM12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><span class="en">HDR, as bright as it was shot</span><span class="zh">HDR 真的亮</span></dt>
         <dd><span class="en">HDR videos play in high dynamic range, right on the wall, on screens that can show it.</span><span class="zh">只要屏幕支持，HDR 视频在墙上就以高动态范围播放。</span></dd>
       </div>
       <div>
-        <dt><span class="en">Search what you see</span><span class="zh">搜得到画面里的东西</span></dt>
+        <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 16l6 6"/></svg><span class="en">Search what you see</span><span class="zh">搜得到画面里的东西</span></dt>
         <dd><span class="en">Look for “beach”, or a word on a screenshot. Your Mac works it out, and nothing leaves it.</span><span class="zh">搜「海边」，或截图里的一个词。识别全在你的 Mac 上完成。</span></dd>
       </div>
       <div>
-        <dt><span class="en">A desktop that moves</span><span class="zh">桌面也会动</span></dt>
+        <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2V5q0-2 2-2ZM12 18v3m-4 0h8M10 7l5 3.5-5 3.5Z"/></svg><span class="en">A desktop that moves</span><span class="zh">桌面也会动</span></dt>
         <dd><span class="en">Make any wall your desktop. Its videos play on while the view drifts slowly across.</span><span class="zh">把任意一面墙设成桌面，视频照常播放，镜头缓缓漂移。</span></dd>
       </div>
     </dl>
@@ -104,6 +113,7 @@
     <div class="actions">
       <a class="button download" hidden><span class="en">Download for macOS</span><span class="zh">下载 macOS 版</span></a>
     </div>
+    <a class="again" href="#layouts"><span class="en">Try the layouts ↑</span><span class="zh">再试试排版 ↑</span></a>
     <p class="soon"><span class="en">The download opens soon. For macOS 26.</span><span class="zh">即将开放下载，需要 macOS 26。</span></p>
     <p class="needs" hidden><span class="en">For macOS 26, on Apple silicon and Intel.</span><span class="zh">需要 macOS 26，支持 Apple 芯片与 Intel。</span></p>
   </section>

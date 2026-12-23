@@ -27,11 +27,13 @@ const inOut = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 const blend = (a, b, t) => ({ x: mix(a.x, b.x, t), y: mix(a.y, b.y, t), w: mix(a.w, b.w, t), r: mix(a.r, b.r, t) });
 
 let list = [], els = [], moved = [];
-let around = [], pile = [], from = [], to = [];
+const scrollHint = $(".scroll");
+let around = [], from = [], to = [];
 let layout = "masonry", arrangedAt = -1e9, introAt = Infinity, progress = 0;
 let frame = 0, top_ = 1;
 
 function build() {
+  $$("video", wall).forEach((video) => seen.unobserve(video));
   wall.replaceChildren();
   list = all.filter((it) => !phone.matches || it.phone);
   els = list.map((it) => {
@@ -62,10 +64,31 @@ function place(name) {
   return layouts[name](list, W - 2 * side, y1 - y0).map((b) => ({ ...b, y: b.y + (y0 + y1) / 2 - H / 2 }));
 }
 
+// A few prints frame the headline. The rest join them on scroll.
+function heroLayout(W, H) {
+  const narrow = W < 760 || W <= H;
+  const prints = narrow ? {
+    sail: [-.38, -.39, .42, -9], ridges: [.01, -.415, .33, 6],
+    jellyfish: [.39, -.36, .29, 10], bougainvillea: [-.48, .37, .26, -8],
+    camper: [-.13, .39, .37, 7], fish: [.32, .36, .45, -7],
+  } : {
+    sail: [-.309, -.329, .175, -9], bubbles: [-.503, -.25, .123, 7],
+    yellow: [-.356, -.025, .148, 7], bougainvillea: [-.51, .21, .137, -7],
+    ridges: [-.303, .32, .205, -6], fish: [.309, -.335, .192, 8],
+    strawberries: [.494, -.24, .128, -9], jellyfish: [.367, -.004, .126, -7],
+    cloud: [.51, .175, .146, 9], camper: [.302, .326, .176, 7],
+  };
+  const unit = narrow ? Math.min(W, H * .62) : Math.min(W, H * 1.8);
+  return list.map((it, i) => {
+    if (!prints[it.id]) return { x: (i % 2 ? 1 : -1) * W * .46, y: ((i % 5) - 2) * H * .18, w: 0, r: 0 };
+    const [x, y, w, r] = prints[it.id];
+    return { x: x * W, y: y * H, w: w * unit, r };
+  });
+}
+
 function measure() {
   const W = room.clientWidth, H = room.clientHeight;
-  around = layouts.around(list, W, H);
-  pile = layouts.pile(list, Math.min(W, 520), Math.min(H * 0.6, 420));
+  around = heroLayout(W, H);
   from = to = place(layout);
   wake();
 }
@@ -88,15 +111,17 @@ function draw(now) {
   const n = list.length, intro = still.matches ? 1e9 : now - introAt;
   els.forEach((el, i) => {
     const k = i / (n - 1);
-    const b0 = blend(pile[i], around[i], intro < 0 ? 0 : outQuart(clamp((intro - 260 - (1 - k) * 260) / 1250)));
+    const b0 = blend({ ...around[i], x: around[i].x * 1.28, r: around[i].r * 2 }, around[i], outQuart(clamp((intro - k * 150) / 900)));
     const b = blend(b0, arranged(i, now), inOut(clamp(progress * 1.45 - ((i * 7) % n) / n * 0.45)));
     const s = b.w / BASE;
     el.style.transform = `translate3d(${b.x + moved[i].x}px, ${b.y + moved[i].y}px, 0) translate(-50%, -50%) rotate(${b.r}deg) scale(${s})`;
-    el.style.opacity = intro < 0 ? 0 : clamp((intro - k * 160) / 200);
+    el.style.opacity = clamp((intro - k * 150) / 350) * (around[i].w ? 1 : clamp(progress * 3));
   });
-  const words = still.matches ? 1 : clamp((intro - 700) / 600);
+  const words = still.matches ? 1 : clamp(intro / 400);
   hello.style.opacity = words * clamp(1 - progress * 3.2);
   hello.style.transform = `translateY(${(1 - outQuart(words)) * 14 - progress * 60}px)`;
+  scrollHint.style.opacity = hello.style.opacity;
+  scrollHint.inert = progress > 0.3;
   hello.inert = progress > 0.3;
   arrange.style.opacity = clamp((progress - 0.72) / 0.28);
   arrange.inert = progress < 0.75;
@@ -173,13 +198,13 @@ const watching = new IntersectionObserver(([e]) => {
   else if (!e.isIntersecting) film.pause();
 }, { threshold: 0.35 });
 
-$(".watch").addEventListener("click", (e) => {
+$$('.watch, nav a[href="#film"]').forEach((link) => link.addEventListener("click", (e) => {
   e.preventDefault();
   held = false;
   film.currentTime = 0;
   film.scrollIntoView({ block: "center", behavior: still.matches ? "auto" : "smooth" });
-  if (still.matches) film.play().catch(() => {});
-});
+  film.play().catch(() => {});
+}));
 
 /* The language */
 
@@ -220,5 +245,5 @@ const start = () => {
   introAt = progress > 0.05 ? -1e8 : performance.now();
   wake();
 };
-const loaded = Promise.all($$("img", wall).map((i) => i.decode().catch(() => {})));
-Promise.race([Promise.all([loaded, document.fonts.ready]), new Promise((r) => setTimeout(r, 1500))]).then(start);
+start();
+document.fonts.ready.then(measure);
