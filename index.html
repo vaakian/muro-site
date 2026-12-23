@@ -14,7 +14,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script>
   // The language: the one chosen before, one asked for in the address, or the browser's.
   (() => {
@@ -52,7 +52,7 @@
           <span class="zh">照片和视频，共享一张无限画布。<br>所有视频同时播放，七种排版，一键切换整面墙。</span>
         </p>
         <div class="actions">
-          <a class="button download" hidden><span class="en">Download for macOS</span><span class="zh">下载 macOS 版</span></a>
+          <a class="button download" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></svg><span class="en">Download for macOS</span><span class="zh">下载 macOS 版</span></a>
           <a class="button try" href="#layouts"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v10H3zM14 3h7v6h-7zM3 17h7v4H3zM14 13h7v8h-7z"/></svg><span class="en">Try layouts</span><span class="zh">体验排版</span></a>
           <a class="button watch" href="#film"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z"/></svg><span class="en">Watch the film</span><span class="zh">观看影片</span></a>
         </div>
@@ -85,7 +85,7 @@
   <section class="app" id="features">
     <h2><span class="en">Right at home on your Mac.</span><span class="zh">为你的 Mac 量身打造</span></h2>
     <div class="window">
-      <img src="media/app.webp" width="2000" height="1281" loading="lazy" alt="Muro's window: a wall of 24 photos and videos in rows, one of them selected.">
+      <img src="media/app.webp?v=2" width="2560" height="1640" loading="lazy" alt="Muro's window: a translucent sidebar and toolbar over a wall of photos and videos.">
     </div>
     <dl>
       <div>
@@ -111,11 +111,11 @@
     <img src="media/icon.png" width="104" height="104" alt="">
     <h2><span class="en">Put it on the wall.</span><span class="zh">挂上墙吧</span></h2>
     <div class="actions">
-      <a class="button download" hidden><span class="en">Download for macOS</span><span class="zh">下载 macOS 版</span></a>
+      <a class="button download" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></svg><span class="en">Download for macOS</span><span class="zh">下载 macOS 版</span></a>
     </div>
     <a class="again" href="#layouts"><span class="en">Try the layouts ↑</span><span class="zh">再试试排版 ↑</span></a>
     <p class="soon"><span class="en">The download opens soon. For macOS 26.</span><span class="zh">即将开放下载，需要 macOS 26。</span></p>
-    <p class="needs" hidden><span class="en">For macOS 26, on Apple silicon and Intel.</span><span class="zh">需要 macOS 26，支持 Apple 芯片与 Intel。</span></p>
+    <p class="needs" hidden><span class="en">v0.3.1 · macOS 26+ · Apple silicon &amp; Intel<br>This build isn’t notarized by Apple. macOS may block the first launch.</span><span class="zh">v0.3.1 · macOS 26 及以上 · Apple 芯片与 Intel<br>此版本未经 Apple 公证，macOS 可能会阻止首次启动。</span></p>
   </section>
 </main>
 
@@ -131,6 +131,6 @@
 </footer>
 
 <script src="wall.js"></script>
-<script src="main.js"></script>
+<script src="main.js?v=2"></script>
 </body>
 </html>

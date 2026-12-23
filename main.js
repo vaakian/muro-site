@@ -1,5 +1,5 @@
 // Where the app is downloaded from. Empty: the page says it opens soon.
-const DOWNLOAD = "";
+const DOWNLOAD = "https://github.com/vaakian/muro-site/releases/download/v0.3.1/Muro-0.3.1-macos-universal.dmg";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -82,7 +82,7 @@ function heroLayout(W, H) {
   return list.map((it, i) => {
     if (!prints[it.id]) return { x: (i % 2 ? 1 : -1) * W * .46, y: ((i % 5) - 2) * H * .18, w: 0, r: 0 };
     const [x, y, w, r] = prints[it.id];
-    return { x: x * W, y: y * H, w: w * unit, r };
+    return { x: x * W, y: y * H + (narrow && y < 0 ? 34 : 0), w: w * unit, r };
   });
 }
 

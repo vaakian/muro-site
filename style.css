@@ -40,15 +40,18 @@ a { color: inherit; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--muro) 55%, white); outline-offset: 3px; }
 
-/* The bar */
+/* Floating navigation */
 .bar {
-  position: sticky; top: 0; z-index: 10;
-  height: var(--bar); padding: 0 var(--side);
-  display: flex; align-items: center; justify-content: space-between;
-  background: #ffffffea; backdrop-filter: blur(20px); border-bottom: 1px solid #16162e0e;
+  position: fixed; top: max(20px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); z-index: 10;
+  display: flex; align-items: center; gap: 28px; width: max-content; padding: 4px 16px 4px 12px;
+  border-radius: 40px; border: 1px solid #18182a14; background: #ffffffd9;
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  box-shadow: 0 2px 4px #18182a05, 0 8px 24px #18182a0c;
 }
-.brand { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 19px; letter-spacing: -0.02em; text-decoration: none; min-height: 44px; }
-.language { min-height: 44px; padding: 0 10px; margin-right: -10px; font-size: 15px; color: var(--quiet); }
+.brand { display: flex; align-items: center; gap: 7px; font-weight: 600; font-size: 19px; letter-spacing: -.04em; text-decoration: none; min-height: 44px; }
+.language { min-height: 44px; padding-inline: 6px; margin-inline: -6px; }
+
+nav a, .language { transition: color 160ms; }
 
 .button {
   display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px;
@@ -65,11 +68,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 
 /* The wall: words with pictures around them, which scrolling puts in order */
-#layouts { position: absolute; top: 90vh; scroll-margin-top: var(--bar); }
+#layouts { position: absolute; top: 90vh; }
 .stage { position: relative; height: 250vh; height: 250lvh; }
 .room {
-  position: sticky; top: var(--bar);
-  height: calc(100vh - var(--bar)); height: calc(100svh - var(--bar));
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
   overflow: hidden;
 }
 .wall { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
@@ -101,7 +104,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .arrange {
   position: absolute; inset: 0; pointer-events: none;
   display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-  padding: clamp(12px, 2.6vh, 28px) 12px max(clamp(14px, 3vh, 32px), env(safe-area-inset-bottom));
+  padding: calc(var(--bar) + 2.6vh + env(safe-area-inset-top)) 12px max(clamp(14px, 3vh, 32px), env(safe-area-inset-bottom));
 }
 .layouts { display: flex; padding: 4px; border-radius: 26px; background: var(--track); pointer-events: auto; }
 .layouts button {
@@ -137,7 +140,7 @@ dd { margin-top: 8px; color: var(--quiet); text-wrap: pretty; }
 .again { margin-top: 24px; color: var(--muro); text-underline-offset: 4px; }
 .end:has(.needs:not([hidden])) .again { display: none; }
 .end h2 { margin-top: 28px; font-size: clamp(40px, 5.4vw, 84px); }
-.end p { margin-top: 18px; color: var(--quiet); }
+.end p { font-size: 14px; line-height: 1.8; margin-top: 18px; color: var(--quiet); }
 .end .actions:has([hidden]) { display: none; }
 
 footer { padding: 0 var(--side) max(28px, env(safe-area-inset-bottom)); font-size: 14px; color: var(--quiet); }
@@ -160,10 +163,8 @@ details a { text-underline-offset: 3px; text-decoration-color: #c9c9d2; }
 }
 
 svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.brand { font-size: 22px; letter-spacing: -.045em; }
-.brand img { width: 32px; height: 32px; }
 nav, .language, .platform, .scroll { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; color: #51515d; }
-nav { position: absolute; left: 50%; transform: translateX(-50%); gap: 36px; }
+nav { gap: 22px; }
 nav a, .scroll { text-decoration: none; padding-block: 12px; }
 nav a:hover, .scroll:hover { color: var(--muro); }
 #top, #film { scroll-margin-top: var(--bar); }
@@ -199,7 +200,8 @@ dt svg { width: 26px; height: 26px; display: block; margin-bottom: 18px; color: 
 }
 @media (max-width: 640px) {
   :root { --bar: 60px; --side: 16px; }
-  .brand { font-size: 18px; gap: 6px; }
+  .bar { top: max(12px, env(safe-area-inset-top)); gap: 18px; padding: 1px 14px 1px 10px; }
+  .brand { font-size: 17px; gap: 6px; }
   .brand img { width: 25px; height: 25px; }
   nav { gap: 14px; }
   nav, .language, .platform { font-size: 13px; }
@@ -209,11 +211,12 @@ dt svg { width: 26px; height: 26px; display: block; margin-bottom: 18px; color: 
   .layouts { max-width: 340px; }
   .layouts button { flex: 1 0 23%; }
   .hello .en br { display: none; }
-  .hello p { text-wrap: pretty; }
+  .hello p { max-width: 21em; }
 
 }
 @media (max-width: 380px) {
-  nav a[href="#film"] { display: none; }
+  .bar { gap: 12px; }
+  nav { gap: 10px; }
   .button { padding: 0 11px; }
 }
 @media (max-height: 640px) {
@@ -229,4 +232,9 @@ dt svg { width: 26px; height: 26px; display: block; margin-bottom: 18px; color: 
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+}
+
+@media (max-width: 480px) {
+  .hello .button { padding-inline: 10px; font-size: 13px; white-space: nowrap; }
+  .hello .download svg { display: none; }
 }
